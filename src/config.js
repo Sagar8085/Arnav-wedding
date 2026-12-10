@@ -17,7 +17,7 @@ export const WEDDING = {
   // Until a file exists, a decorative placeholder is shown instead.
   photos: {
     couple: '/photos/couple-1.jpeg',
-    // Gallery slider (auto-slides top to bottom). Add or remove files here.
+    // Gallery slider (auto-slides right to left). Add or remove files here.
     gallery: [
       '/photos/couple-2.jpeg',
       '/photos/couple-1.jpeg',

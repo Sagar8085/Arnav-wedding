@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Calendar, CalendarCheck, ChevronDown, ChevronUp, Clock, Crown, Flower2, Heart, MapPin, Music, Navigation, Send, Sun } from 'lucide-react'
+import { Calendar, CalendarCheck, ChevronLeft, ChevronRight, Clock, Crown, Flower2, Heart, MapPin, Music, Navigation, Send, Sun } from 'lucide-react'
 import { useLanguage } from '../i18n.jsx'
 import { WEDDING } from '../config.js'
 import { CornerBranches, HeartDivider, OliveBranch, Photo, SectionTitle, reveal } from './Decor.jsx'
@@ -292,7 +292,7 @@ export function Couple() {
   )
 }
 
-/* 4b. PHOTO GALLERY — auto-slides top to bottom ---------------------------- */
+/* 4b. PHOTO GALLERY — auto-slides right to left ---------------------------- */
 const SLIDE_MS = 3500
 
 export function Gallery() {
@@ -320,11 +320,11 @@ export function Gallery() {
   if (n === 0) return null
   const src = photos[index]
 
-  // dir 1 = next: new photo drops in from the top, old one leaves through the bottom
+  // dir 1 = next: new photo slides in from the right, old one leaves to the left
   const variants = {
-    enter: (d) => ({ y: d > 0 ? '-100%' : '100%', opacity: 0.4 }),
-    center: { y: 0, opacity: 1 },
-    exit: (d) => ({ y: d > 0 ? '100%' : '-100%', opacity: 0.4 }),
+    enter: (d) => ({ x: d > 0 ? '100%' : '-100%', opacity: 0.4 }),
+    center: { x: 0, opacity: 1 },
+    exit: (d) => ({ x: d > 0 ? '-100%' : '100%', opacity: 0.4 }),
   }
 
   return (
@@ -347,14 +347,14 @@ export function Gallery() {
                   animate="center"
                   exit="exit"
                   transition={{ duration: 0.9, ease: [0.65, 0, 0.35, 1] }}
-                  drag="y"
-                  dragConstraints={{ top: 0, bottom: 0 }}
+                  drag="x"
+                  dragConstraints={{ left: 0, right: 0 }}
                   dragElastic={0.25}
                   onDragEnd={(_, info) => {
-                    if (info.offset.y > 60) go(1)
-                    else if (info.offset.y < -60) go(-1)
+                    if (info.offset.x < -60) go(1)
+                    else if (info.offset.x > 60) go(-1)
                   }}
-                  className="absolute inset-0 cursor-grab active:cursor-grabbing touch-pan-x"
+                  className="absolute inset-0 cursor-grab active:cursor-grabbing touch-pan-y"
                 >
                   {/* blurred fill so landscape photos show in full without empty bars */}
                   <img src={src} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-70" draggable={false} />
@@ -367,15 +367,15 @@ export function Gallery() {
                 </motion.div>
               </AnimatePresence>
 
-              {/* vertical dots */}
-              <div className="absolute right-3 top-1/2 -translate-y-1/2 z-10 flex flex-col gap-2">
+              {/* dots */}
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex gap-2">
                 {photos.map((_, i) => (
                   <button
                     key={i}
                     type="button"
                     aria-label={`Photo ${i + 1}`}
                     onClick={() => jump(i)}
-                    className={`w-2.5 rounded-full transition-all duration-500 ${i === index ? 'h-7 bg-ivory' : 'h-2.5 bg-ivory/50 hover:bg-ivory/80'}`}
+                    className={`h-2.5 rounded-full transition-all duration-500 ${i === index ? 'w-7 bg-ivory' : 'w-2.5 bg-ivory/50 hover:bg-ivory/80'}`}
                   />
                 ))}
               </div>
@@ -395,13 +395,13 @@ export function Gallery() {
 
           <div className="mt-5 flex items-center justify-center gap-4">
             <button type="button" aria-label="Previous photo" onClick={() => go(-1)} className={`${btnOutline} !px-3 !py-3`}>
-              <ChevronUp size={18} />
+              <ChevronLeft size={18} />
             </button>
             <span className="font-caps text-sm tracking-[0.3em] text-sage">
               {String(index + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
             </span>
             <button type="button" aria-label="Next photo" onClick={() => go(1)} className={`${btnOutline} !px-3 !py-3`}>
-              <ChevronDown size={18} />
+              <ChevronRight size={18} />
             </button>
           </div>
         </motion.div>
