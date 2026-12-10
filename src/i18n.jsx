@@ -11,7 +11,7 @@ const translations = {
     'bride.parents': 'Daughter of Smt. Rina Devi & Sh. Dinesh Prasad',
     'bride.place': 'Raxaul, Bihar',
     'groom.name': 'Arnav',
-    'groom.parents': 'Son of Smt. Neeta Devi & Sh. Surendra Prasad',
+    'groom.parents': 'Son of Smt. Neeta Jaiswal & Sh. Surendra Jaiswal',
     'groom.place': 'Narkatiaganj, Bihar',
     'bride.label': 'Bride',
     'groom.label': 'Groom',
@@ -104,6 +104,8 @@ const translations = {
     'rsvp.err_attending': 'Please select whether you will be attending.',
     'rsvp.err_events': 'Please select the event(s) you will be attending.',
 
+    'gallery.label': 'Our Moments',
+    'gallery.title': 'Captured Together',
     'map.navigate': 'Navigate to Venue',
   },
   hi: {
@@ -116,7 +118,7 @@ const translations = {
     'bride.parents': 'सुपुत्री श्रीमती रीना देवी एवं श्री दिनेश प्रसाद',
     'bride.place': 'रक्सौल, बिहार',
     'groom.name': 'अर्णव',
-    'groom.parents': 'सुपुत्र श्रीमती नीता देवी एवं श्री सुरेन्द्र प्रसाद',
+    'groom.parents': 'सुपुत्र श्रीमती नीता जायसवाल एवं श्री सुरेन्द्र जायसवाल',
     'groom.place': 'नरकटियागंज, बिहार',
     'bride.label': 'वधू',
     'groom.label': 'वर',
@@ -209,6 +211,8 @@ const translations = {
     'rsvp.err_attending': 'कृपया बताएं कि आप उपस्थित होंगे या नहीं।',
     'rsvp.err_events': 'कृपया उन कार्यक्रमों को चुनें जिनमें आप शामिल होंगे।',
 
+    'gallery.label': 'हमारे पल',
+    'gallery.title': 'साथ के खूबसूरत लम्हे',
     'map.navigate': 'स्थान पर नेविगेट करें',
   },
 }

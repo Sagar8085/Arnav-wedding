@@ -1,4 +1,4 @@
-# Anisha & Arnav — Wedding Invitation
+# Arnav & Anisha — Wedding Invitation
 
 A React app (Vite, Tailwind CSS v4, Framer Motion), deployed on Netlify.
 

@@ -5,7 +5,7 @@ import { useLanguage } from './i18n.jsx'
 import { WEDDING } from './config.js'
 import { createMusic } from './lib/music.js'
 import { Cover, Hero } from './components/HeroIntro.jsx'
-import { Blessing, Countdown, Couple, Rsvp, SaveTheDate, Schedule, ThankYou, Venue, Welcome } from './components/Sections.jsx'
+import { Blessing, Countdown, Couple, Gallery, Rsvp, SaveTheDate, Schedule, ThankYou, Venue, Welcome } from './components/Sections.jsx'
 
 const pill = 'bg-paper/90 backdrop-blur-md border border-line shadow-[0_8px_24px_-10px_rgba(60,70,50,.5)]'
 
@@ -84,7 +84,6 @@ export default function App() {
   const [playing, setPlaying] = useState(false)
   const musicRef = useRef(null)
   const musicReady = useRef(null)
-  const sectionRefs = useRef([])
 
   // Prepare music (real mp3 if present, generated melody otherwise)
   useEffect(() => {
@@ -134,22 +133,42 @@ export default function App() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Gentle auto-scroll tour after opening; stops as soon as the guest scrolls or touches
+  // Slow continuous auto-scroll from top to bottom after opening.
+  // Pauses while the guest scrolls/touches/types and resumes after a few idle seconds.
   useEffect(() => {
     if (!opened) return
-    const timers = sectionRefs.current.map((el, i) =>
-      setTimeout(() => el?.scrollIntoView({ behavior: 'smooth' }), 6000 + i * 6000)
-    )
-    const stop = () => timers.forEach(clearTimeout)
-    const events = ['wheel', 'touchstart', 'keydown', 'pointerdown']
-    events.forEach((e) => window.addEventListener(e, stop, { once: true, passive: true }))
+    const SPEED = 45 // px per second
+    const START_DELAY = 4500 // let the hero names finish animating
+    const RESUME_AFTER = 5000
+    let raf = 0
+    let last = 0
+    let pos = window.scrollY
+    let pausedUntil = performance.now() + START_DELAY
+
+    const tick = (now) => {
+      const dt = last ? (now - last) / 1000 : 0
+      last = now
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      if (now >= pausedUntil && window.scrollY < max - 1) {
+        pos = Math.min(max, pos + SPEED * dt)
+        window.scrollTo({ top: pos, behavior: 'instant' })
+      } else {
+        pos = window.scrollY // follow wherever the guest scrolled to
+      }
+      raf = requestAnimationFrame(tick)
+    }
+    const pause = () => { pausedUntil = performance.now() + RESUME_AFTER }
+
+    const events = ['wheel', 'touchstart', 'touchmove', 'keydown', 'pointerdown']
+    events.forEach((e) => window.addEventListener(e, pause, { passive: true }))
+    raf = requestAnimationFrame(tick)
     return () => {
-      stop()
-      events.forEach((e) => window.removeEventListener(e, stop))
+      cancelAnimationFrame(raf)
+      events.forEach((e) => window.removeEventListener(e, pause))
     }
   }, [opened])
 
-  const sections = [Welcome, SaveTheDate, Countdown, Couple, Schedule, Venue, Blessing, Rsvp, ThankYou]
+  const sections = [Welcome, SaveTheDate, Countdown, Couple, Gallery, Schedule, Venue, Blessing, Rsvp, ThankYou]
 
   return (
     <div className="min-h-screen w-full">
@@ -162,9 +181,7 @@ export default function App() {
         <Hero opened={opened} />
         <div className="bg-grace">
           {sections.map((Section, i) => (
-            <div key={i} ref={(el) => (sectionRefs.current[i] = el)}>
-              <Section />
-            </div>
+            <Section key={i} />
           ))}
         </div>
       </main>
