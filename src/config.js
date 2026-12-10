@@ -6,7 +6,7 @@ export const WEDDING = {
 
   // Google Calendar event (times in UTC: 7:00 PM IST = 13:30 UTC)
   calendar: {
-    title: 'Anisha & Arnav Wedding',
+    title: 'Arnav & Anisha Wedding',
     start: '20270119T133000Z',
     end: '20270119T183000Z',
     details: 'With the blessings of our families, we invite you to celebrate this special occasion with us.',
@@ -16,7 +16,14 @@ export const WEDDING = {
   // Photos: drop files into /public/photos with these names.
   // Until a file exists, a decorative placeholder is shown instead.
   photos: {
-    couple: '/photos/couple.jpg',
+    couple: '/photos/couple-1.jpeg',
+    // Gallery slider (auto-slides top to bottom). Add or remove files here.
+    gallery: [
+      '/photos/couple-2.jpeg',
+      '/photos/couple-1.jpeg',
+      '/photos/couple-3.jpeg',
+      '/photos/couple-4.jpeg',
+    ],
     venue: '/photos/venue.jpg',
     deity: '/photos/ganesha.png',
   },

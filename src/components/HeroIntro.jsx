@@ -52,7 +52,7 @@ export function Cover({ onOpen }) {
         <Medallion />
         <p className="font-caps text-xs tracking-[0.35em] uppercase text-sage">{t('intro.ceremony')}</p>
         <h1 className="font-script text-5xl md:text-6xl text-olive text-glow leading-tight">
-          {t('bride.name')} <span className="text-3xl text-bronze">&amp;</span> {t('groom.name')}
+          {t('groom.name')} <span className="text-3xl text-bronze">&amp;</span> {t('bride.name')}
         </h1>
         <HeartDivider color="#6b7d55" width="w-14" size={10} />
 
@@ -105,11 +105,11 @@ export function Hero({ opened }) {
           <HeartDivider color="rgba(59,68,50,0.5)" width="w-16" size={10} />
         </motion.div>
         <motion.h1 {...show(0.6)} className="font-script text-7xl md:text-9xl leading-none text-olive text-glow">
-          {t('bride.name')}
+          {t('groom.name')}
         </motion.h1>
         <motion.p {...show(0.85, 0)} className="my-2 font-script text-4xl text-olive/80">&amp;</motion.p>
         <motion.h1 {...show(1.05)} className="font-script text-7xl md:text-9xl leading-none text-olive text-glow">
-          {t('groom.name')}
+          {t('bride.name')}
         </motion.h1>
         <motion.p {...show(1.3, 10)} className="mt-6 font-caps tracking-[0.3em] text-sm md:text-base text-sage">
           {t('hero.getting_married')}
